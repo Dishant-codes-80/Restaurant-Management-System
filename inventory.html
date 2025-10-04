@@ -1,0 +1,205 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Inventory Management | Gourmet Haven</title>
+    <link rel="icon" href="https://cdn-icons-png.flaticon.com/512/5787/5787016.png" type="image/png">
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+</head>
+<body>
+    <header>
+        <div class="logo">
+            <h1>Gourmet Haven</h1>
+            <p>Fine Dining Excellence</p>
+        </div>
+        <nav>
+            <ul>
+                <li><a href="index.html"><i class="fas fa-home"></i> Home</a></li>
+                <li><a href="chefs.html"><i class="fas fa-user-chef"></i> Chefs</a></li>
+                <li><a href="staff.html"><i class="fas fa-users"></i> Staff</a></li>
+                <li><a href="reservations.html"><i class="fas fa-calendar-check"></i> Reservations</a></li>
+                <li><a href="menu.html"><i class="fas fa-utensils"></i> Menu</a></li>
+                <li><a href="orders.html"><i class="fas fa-clipboard-list"></i> Orders</a></li>
+                <li><a href="inventory.html" class="active"><i class="fas fa-warehouse"></i> Inventory</a></li>
+                <li><a href="login.html"><i class="fas fa-lock"></i> Admin</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <div class="page-header">
+        <h2>Inventory Management</h2>
+        <p>Monitor and manage restaurant ingredients and supplies</p>
+    </div>
+
+    <section class="section">
+        <!-- Access denied message for non-admin users -->
+        <div id="access-denied" style="display: none;">
+            <div style="max-width: 600px; margin: 50px auto; text-align: center; padding: 40px; background-color: white; border-radius: var(--border-radius); box-shadow: var(--box-shadow);">
+                <i class="fas fa-lock" style="font-size: 3rem; color: var(--secondary-color); margin-bottom: 20px;"></i>
+                <h2>Access Restricted</h2>
+                <p>You must be logged in as an administrator to access the inventory management system.</p>
+                <a href="login.html" class="btn" style="margin-top: 20px;">Login as Admin</a>
+            </div>
+        </div>
+
+        <!-- Inventory content for admin users -->
+        <div id="inventory-content" class="admin-only">
+            <div class="last-updated">Last Updated: June 15, 2023 10:30 AM</div>
+            
+            <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 20px;">
+                <h2>Current Inventory</h2>
+                <button class="btn" data-toggle="modal" data-target="add-ingredient-modal"><i class="fas fa-plus"></i> Add New Ingredient</button>
+            </div>
+
+            <table class="data-table" id="inventory-table">
+                <thead>
+                    <tr>
+                        <th>Ingredient Name</th>
+                        <th>Quantity</th>
+                        <th>Unit</th>
+                        <th>Actions</th>
+                    </tr>
+                </thead>
+                <tbody id="inventory-table-body">
+                    <!-- Table content will be loaded dynamically via JavaScript -->
+                </tbody>
+            </table>
+
+            <!-- Add New Ingredient Form -->
+            <div class="form-container" style="margin-top: 40px;">
+                <h2>Add New Ingredient</h2>
+                <form id="add-ingredient-form">
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="ingredient-name">Ingredient Name</label>
+                            <input type="text" id="ingredient-name" class="form-control" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="ingredient-quantity">Quantity</label>
+                            <input type="number" id="ingredient-quantity" class="form-control" min="0" step="0.1" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="ingredient-unit">Unit</label>
+                            <select id="ingredient-unit" class="form-control" required>
+                                <option value="">Select unit</option>
+                                <option value="kg">Kilograms (kg)</option>
+                                <option value="g">Grams (g)</option>
+                                <option value="liters">Liters</option>
+                                <option value="ml">Milliliters (ml)</option>
+                                <option value="units">Units</option>
+                                <option value="packages">Packages</option>
+                                <option value="bottles">Bottles</option>
+                                <option value="cans">Cans</option>
+                            </select>
+                        </div>
+                    </div>
+                    <div class="form-group">
+                        <button type="submit" class="btn">Add Ingredient</button>
+                    </div>
+                </form>
+            </div>
+
+            <!-- Low Stock Alerts -->
+            <div style="margin-top: 40px; background-color: #fff3cd; padding: 20px; border-radius: var(--border-radius); border-left: 5px solid var(--accent-color);">
+                <h3><i class="fas fa-exclamation-triangle"></i> Low Stock Alerts</h3>
+                <ul id="low-stock-alerts">
+                    <li>Cardamom - Only 2 kg remaining (Minimum: 3 kg)</li>
+                    <li>Fresh Coriander - Only 3 kg remaining (Minimum: 5 kg)</li>
+                </ul>
+            </div>
+
+            <!-- Recent Activities Log -->
+            <div style="margin-top: 40px;">
+                <h3>Recent Inventory Activities</h3>
+                <table class="data-table">
+                    <thead>
+                        <tr>
+                            <th>Date & Time</th>
+                            <th>User</th>
+                            <th>Action</th>
+                            <th>Item</th>
+                            <th>Details</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td>2023-06-15 10:15 AM</td>
+                            <td>David Johnson</td>
+                            <td>Added</td>
+                            <td>Basmati Rice</td>
+                            <td>Added 15 kg</td>
+                        </tr>
+                        <tr>
+                            <td>2023-06-14 04:30 PM</td>
+                            <td>Jennifer Parker</td>
+                            <td>Removed</td>
+                            <td>Chicken</td>
+                            <td>Removed 5 kg for evening service</td>
+                        </tr>
+                        <tr>
+                            <td>2023-06-14 01:45 PM</td>
+                            <td>David Johnson</td>
+                            <td>Updated</td>
+                            <td>Ghee</td>
+                            <td>Adjusted quantity from 3 to 8 kg</td>
+                        </tr>
+                        <tr>
+                            <td>2023-06-13 09:20 AM</td>
+                            <td>Richard Thompson</td>
+                            <td>Added</td>
+                            <td>Paneer</td>
+                            <td>Added 10 kg</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+
+            <!-- Export/Print Options -->
+            <div style="margin-top: 30px; display: flex; gap: 10px;">
+                <button class="btn"><i class="fas fa-file-export"></i> Export Inventory</button>
+                <button class="btn"><i class="fas fa-print"></i> Print Inventory</button>
+                <button class="btn"><i class="fas fa-chart-bar"></i> View Usage Reports</button>
+            </div>
+        </div>
+    </section>
+
+    <footer>
+        <div class="footer-content">
+            <div class="footer-section">
+                <h3>Gourmet Haven</h3>
+                <p>42 Connaught Place<br>New Delhi, Delhi 110001</p>
+                <p>Phone: +91 98765 43210<br>Email: info@gourmethaven.com</p>
+            </div>
+            <div class="footer-section">
+                <h3>Hours</h3>
+                <p>Monday - Friday: 11:00 AM - 10:00 PM<br>
+                Saturday - Sunday: 10:00 AM - 11:00 PM</p>
+            </div>
+            <div class="footer-section">
+                <h3>Follow Us</h3>
+                <div class="social-icons">
+                    <a href="#"><i class="fab fa-facebook"></i></a>
+                    <a href="#"><i class="fab fa-instagram"></i></a>
+                    <a href="#"><i class="fab fa-twitter"></i></a>
+                </div>
+            </div>
+        </div>
+        <div class="copyright">
+            <p>&copy; 2023 Gourmet Haven. All rights reserved.</p>
+        </div>
+    </footer>
+
+    <script src="js/script.js"></script>
+    <script>
+        // Show access denied message for non-admin users
+        document.addEventListener('DOMContentLoaded', function() {
+            if (localStorage.getItem('isAdmin') !== 'true') {
+                document.getElementById('access-denied').style.display = 'block';
+                document.getElementById('inventory-content').style.display = 'none';
+            }
+        });
+    </script>
+</body>
+</html> 

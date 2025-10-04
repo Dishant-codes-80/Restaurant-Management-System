@@ -1,0 +1,196 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Menu | Gourmet Haven</title>
+    <link rel="icon" href="https://cdn-icons-png.flaticon.com/512/5787/5787016.png" type="image/png">
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+</head>
+<body>
+    <header>
+        <div class="logo">
+            <h1>Gourmet Haven</h1>
+            <p>Fine Dining Excellence</p>
+        </div>
+        <nav>
+            <ul>
+                <li><a href="index.html"><i class="fas fa-home"></i> Home</a></li>
+                <li><a href="chefs.html"><i class="fas fa-user-chef"></i> Chefs</a></li>
+                <li><a href="staff.html"><i class="fas fa-users"></i> Staff</a></li>
+                <li><a href="reservations.html"><i class="fas fa-calendar-check"></i> Reservations</a></li>
+                <li><a href="menu.html" class="active"><i class="fas fa-utensils"></i> Menu</a></li>
+                <li><a href="orders.html"><i class="fas fa-clipboard-list"></i> Orders</a></li>
+                <li><a href="inventory.html"><i class="fas fa-warehouse"></i> Inventory</a></li>
+                <li><a href="login.html"><i class="fas fa-lock"></i> Admin</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <div class="page-header">
+        <h2>Our Menu</h2>
+        <p>Exquisite cuisine crafted with the finest ingredients</p>
+    </div>
+
+    <section class="section" id="menu-container">
+        <div class="last-updated">Last Updated: June 15, 2023 10:30 AM</div>
+        
+        <!-- Admin Controls -->
+        <div class="admin-only" style="margin-bottom: 30px; padding: 20px; background-color: #f8f9fa; border-radius: var(--border-radius); box-shadow: var(--box-shadow);">
+            <h3>Menu Management</h3>
+            <p>Add, edit, or remove menu items (Admin only)</p>
+            <button class="btn" style="margin-top: 10px;" data-toggle="modal" data-target="add-menu-item-modal"><i class="fas fa-plus"></i> Add New Menu Item</button>
+            <button id="logout-btn" class="btn" style="margin-top: 10px; margin-left: 10px;"><i class="fas fa-sign-out-alt"></i> Logout</button>
+        </div>
+
+        <!-- Appetizers -->
+        <div class="menu-category">
+            <h3>Appetizers</h3>
+            <div class="menu-items" id="appetizers-container">
+                <!-- Menu items will be loaded dynamically via JavaScript -->
+            </div>
+        </div>
+
+        <!-- Main Courses -->
+        <div class="menu-category">
+            <h3>Main Courses</h3>
+            <div class="menu-items" id="main-container">
+                <!-- Menu items will be loaded dynamically via JavaScript -->
+            </div>
+        </div>
+
+        <!-- Desserts -->
+        <div class="menu-category">
+            <h3>Desserts</h3>
+            <div class="menu-items" id="desserts-container">
+                <!-- Menu items will be loaded dynamically via JavaScript -->
+            </div>
+        </div>
+
+        <!-- Beverages -->
+        <div class="menu-category">
+            <h3>Beverages</h3>
+            <div class="menu-items" id="beverages-container">
+                <!-- Menu items will be loaded dynamically via JavaScript -->
+            </div>
+        </div>
+
+        <!-- Add New Menu Item Form (Admin Only) -->
+        <div class="form-container admin-only" style="margin-top: 50px;">
+            <h2>Add New Menu Item</h2>
+            <form id="add-menu-item-form">
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="menu-item-name">Item Name</label>
+                        <input type="text" id="menu-item-name" class="form-control" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="menu-item-price">Price (₹)</label>
+                        <input type="number" id="menu-item-price" class="form-control" min="0" step="1" required>
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label for="menu-item-category">Category</label>
+                    <select id="menu-item-category" class="form-control" required>
+                        <option value="">Select category</option>
+                        <option value="appetizers">Appetizers</option>
+                        <option value="main">Main Courses</option>
+                        <option value="desserts">Desserts</option>
+                        <option value="beverages">Beverages</option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label for="menu-item-description">Description</label>
+                    <textarea id="menu-item-description" class="form-control" rows="3" required></textarea>
+                </div>
+
+                <div class="form-group">
+                    <button type="submit" class="btn">Add Menu Item</button>
+                </div>
+            </form>
+        </div>
+    </section>
+
+    <section class="section" style="background-color: var(--light-color); padding-top: 30px; padding-bottom: 30px;">
+        <div class="section-title">
+            <h2>Chef's Recommendations</h2>
+            <p>Our culinary team's favorite selections</p>
+        </div>
+
+        <div class="card-container">
+            <div class="card">
+                <div class="card-image">
+                    <img src="https://images.unsplash.com/photo-1588166524941-3bf61a9c41db?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=684&q=80" alt="Butter Chicken">
+                </div>
+                <div class="card-content">
+                    <h3>Butter Chicken</h3>
+                    <p>Chef Arjun's signature dish features tender chicken cooked in a rich, creamy tomato sauce with butter and aromatic Indian spices. Served with naan and basmati rice.</p>
+                </div>
+                <div class="card-footer">
+                    <span><i class="fas fa-star"></i> Chef's Choice</span>
+                    <span><i class="fas fa-award"></i> Award-Winning</span>
+                </div>
+            </div>
+
+            <div class="card">
+                <div class="card-image">
+                    <img src="https://images.unsplash.com/photo-1599043513900-ed6fe01d3833?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1470&q=80" alt="Hyderabadi Biryani">
+                </div>
+                <div class="card-content">
+                    <h3>Hyderabadi Biryani</h3>
+                    <p>Chef Arjun's fragrant and flavorful biryani combines basmati rice with tender meat, saffron, and a blend of aromatic spices. Served with raita and papad.</p>
+                </div>
+                <div class="card-footer">
+                    <span><i class="fas fa-heart"></i> Customer Favorite</span>
+                    <span><i class="fas fa-leaf"></i> Authentic Recipe</span>
+                </div>
+            </div>
+
+            <div class="card">
+                <div class="card-image">
+                    <img src="https://images.unsplash.com/photo-1605768356835-8146eabf340e?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=2070&q=80" alt="Gulab Jamun with Saffron Rabri">
+                </div>
+                <div class="card-content">
+                    <h3>Gulab Jamun with Saffron Rabri</h3>
+                    <p>Chef Priya's masterpiece dessert features soft milk dumplings soaked in rose-scented syrup, served with a creamy saffron-infused milk reduction.</p>
+                </div>
+                <div class="card-footer">
+                    <span><i class="fas fa-certificate"></i> Must Try</span>
+                    <span><i class="fas fa-camera"></i> Most Photographed</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <footer>
+        <div class="footer-content">
+            <div class="footer-section">
+                <h3>Gourmet Haven</h3>
+                <p>42 Connaught Place<br>New Delhi, Delhi 110001</p>
+                <p>Phone: +91 98765 43210<br>Email: info@gourmethaven.com</p>
+            </div>
+            <div class="footer-section">
+                <h3>Hours</h3>
+                <p>Monday - Friday: 11:00 AM - 10:00 PM<br>
+                Saturday - Sunday: 10:00 AM - 11:00 PM</p>
+            </div>
+            <div class="footer-section">
+                <h3>Follow Us</h3>
+                <div class="social-icons">
+                    <a href="#"><i class="fab fa-facebook"></i></a>
+                    <a href="#"><i class="fab fa-instagram"></i></a>
+                    <a href="#"><i class="fab fa-twitter"></i></a>
+                </div>
+            </div>
+        </div>
+        <div class="copyright">
+            <p>&copy; 2023 Gourmet Haven. All rights reserved.</p>
+        </div>
+    </footer>
+
+    <script src="js/script.js"></script>
+</body>
+</html> 
